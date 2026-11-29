@@ -83,25 +83,18 @@ public class ItemMaturingPolicy : IMaturingPolicy
     private ItemState MaturePhoenixFeather(ItemState state)
     {
         var newSellIn = state.SellIn.NextDay();
-        var newQuality = state.Quality;
 
         if (state.SellIn.IsExpired)
         {
-            newQuality = newQuality.Decrease(4);
+            return new(state.Quality.Decrease(4), newSellIn);
         }
-        else
+
+        var dailyGain = state.SellIn.Value == 5 ? 3 : 1;
+        var newQuality = state.Quality.Increase(dailyGain);
+
+        if (newSellIn.IsExpired)
         {
-            newQuality = newQuality.Increase();
-
-            if (state.SellIn.Value == 5)
-            {
-                newQuality = newQuality.Increase(2);
-            }
-
-            if (newSellIn.IsExpired)
-            {
-                newQuality = newQuality.Decrease(4);
-            }
+            newQuality = newQuality.Decrease(4);
         }
 
         return new(newQuality, newSellIn);
