@@ -35,4 +35,50 @@ public class ItemMaturationServiceTests
         result.Quality.Should().Be(expectedQuality);
         result.SellIn.Should().Be(expectedSellIn);
     }
+
+    [Theory]
+    [InlineData(10, 5, 13, 4)]
+    [InlineData(10, 4, 11, 3)]
+    [InlineData(10, 0, 7, -1)]
+    [InlineData(49, 5, 50, 4)]
+    [InlineData(2, 0, 0, -1)]
+    public void F001_PhoenixFeather_GainsMilestoneBonusAndCoolsAfterExpiry(int quality, int sellIn, int expectedQuality, int expectedSellIn)
+    {
+        var service = new ItemMaturationService();
+        var item = new Item
+        {
+            Name = "Phoenix Feather",
+            Quality = quality,
+            SellIn = sellIn,
+        };
+
+        var result = service.Mature(item);
+
+        result.Quality.Should().Be(expectedQuality);
+        result.SellIn.Should().Be(expectedSellIn);
+    }
+
+    [Theory]
+    [InlineData(10, 11, 11, 10)]
+    [InlineData(10, 10, 12, 9)]
+    [InlineData(10, 6, 12, 5)]
+    [InlineData(10, 5, 13, 4)]
+    [InlineData(10, 1, 13, 0)]
+    [InlineData(10, 0, 0, -1)]
+    [InlineData(49, 5, 50, 4)]
+    public void F002_DragonfireWine_FermentsThroughStagesAndSpoilsAfterExpiry(int quality, int sellIn, int expectedQuality, int expectedSellIn)
+    {
+        var service = new ItemMaturationService();
+        var item = new Item
+        {
+            Name = "Dragonfire Wine",
+            Quality = quality,
+            SellIn = sellIn,
+        };
+
+        var result = service.Mature(item);
+
+        result.Quality.Should().Be(expectedQuality);
+        result.SellIn.Should().Be(expectedSellIn);
+    }
 }
