@@ -44,6 +44,8 @@ public class ItemMaturationServiceTests
     [InlineData(1, -1, 0, -2)]
     public void F001_DragonEggMaturesThroughGrowthHatchingAndDecayStages(int quality, int sellIn, int expectedQuality, int expectedSellIn)
     {
+        ItemKind.FromName("Dragon Egg").Should().NotBeOfType<ItemKind.Standard>();
+
         var result = new ItemMaturationService().Mature(new Item
         {
             Name = "Dragon Egg",
@@ -62,6 +64,8 @@ public class ItemMaturationServiceTests
     [InlineData(1, -1, 0, -2)]
     public void F002_MoonlitElixirFollowsLunarAndSpoilageCycles(int quality, int sellIn, int expectedQuality, int expectedSellIn)
     {
+        ItemKind.FromName("Moonlit Elixir").Should().NotBeOfType<ItemKind.Standard>();
+
         var result = new ItemMaturationService().Mature(new Item
         {
             Name = "Moonlit Elixir",
