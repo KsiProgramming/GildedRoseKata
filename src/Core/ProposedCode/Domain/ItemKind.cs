@@ -26,8 +26,7 @@ public abstract record ItemKind
             "AgedBrie" => new AgedBrie(),
             "Backstage passes to a TAFKAL80ETC concert" => new Backstage(),
             "Backstage" => new Backstage(),
-            "Conjured Mana Cake" => new Conjured(),
-            "Conjured" => new Conjured(),
+            string name when name.StartsWith("Conjured", System.StringComparison.Ordinal) => new Conjured(),
             "Sulfuras, Hand of Ragnaros" => new Sulfuras(),
             _ => new Standard(),
         };
