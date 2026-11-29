@@ -20,6 +20,8 @@ public abstract record ItemKind
 
     public sealed record DragonEgg : ItemKind;
 
+    public sealed record MoonlitElixir : ItemKind;
+
     public static ItemKind FromName(string itemName)
     {
         return itemName switch
@@ -32,6 +34,7 @@ public abstract record ItemKind
             "Conjured" => new Conjured(),
             "Sulfuras, Hand of Ragnaros" => new Sulfuras(),
             "Dragon Egg" => new DragonEgg(),
+            "Moonlit Elixir" => new MoonlitElixir(),
             _ => new Standard(),
         };
     }

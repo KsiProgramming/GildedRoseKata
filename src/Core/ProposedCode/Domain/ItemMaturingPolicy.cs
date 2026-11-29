@@ -17,6 +17,7 @@ public class ItemMaturingPolicy : IMaturingPolicy
             ItemKind.Conjured => this.MatureConjured(state),
             ItemKind.Sulfuras => state,
             ItemKind.DragonEgg => this.MatureDragonEgg(state),
+            ItemKind.MoonlitElixir => this.MatureMoonlitElixir(state),
             _ => this.MatureStandard(state),
         };
     }
@@ -91,5 +92,14 @@ public class ItemMaturingPolicy : IMaturingPolicy
         };
 
         return new(newQuality, newSellIn);
+    }
+
+    private ItemState MatureMoonlitElixir(ItemState state)
+    {
+        var newQuality = state.SellIn.Value > 0 && state.SellIn.Value % 14 == 0
+            ? state.Quality.Increase(2)
+            : state.Quality.Decrease(state.SellIn.Value > 0 ? 1 : 2);
+
+        return new(newQuality, state.SellIn.NextDay());
     }
 }
