@@ -96,9 +96,10 @@ public class ItemMaturingPolicy : IMaturingPolicy
 
     private ItemState MatureMoonlitElixir(ItemState state)
     {
+        var decreaseAmount = state.SellIn.Value > 0 ? 1 : 2;
         var newQuality = state.SellIn.Value > 0 && state.SellIn.Value % 14 == 0
             ? state.Quality.Increase(2)
-            : state.Quality.Decrease(state.SellIn.Value > 0 ? 1 : 2);
+            : state.Quality.Decrease(decreaseAmount);
 
         return new(newQuality, state.SellIn.NextDay());
     }
