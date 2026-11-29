@@ -16,6 +16,7 @@ public class ItemMaturingPolicy : IMaturingPolicy
             ItemKind.Backstage => this.MatureBackstage(state),
             ItemKind.Conjured => this.MatureConjured(state),
             ItemKind.Sulfuras => state,
+            ItemKind.DragonEgg => this.MatureDragonEgg(state),
             _ => this.MatureStandard(state),
         };
     }
@@ -74,6 +75,20 @@ public class ItemMaturingPolicy : IMaturingPolicy
         {
             newQuality = newQuality.Decrease(2);
         }
+
+        return new(newQuality, newSellIn);
+    }
+
+    private ItemState MatureDragonEgg(ItemState state)
+    {
+        var newSellIn = state.SellIn.NextDay();
+        var newQuality = state.SellIn switch
+        {
+            _ when state.SellIn.Value <= 0 => state.Quality.Reset(),
+            _ when state.SellIn.IsBelow(6) => state.Quality.Increase(3),
+            _ when state.SellIn.IsBelow(11) => state.Quality.Increase(2),
+            _ => state.Quality.Increase(),
+        };
 
         return new(newQuality, newSellIn);
     }
