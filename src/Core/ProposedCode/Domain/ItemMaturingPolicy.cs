@@ -16,6 +16,7 @@ public class ItemMaturingPolicy : IMaturingPolicy
             ItemKind.Backstage => this.MatureBackstage(state),
             ItemKind.Conjured => this.MatureConjured(state),
             ItemKind.PhoenixFeather => this.MaturePhoenixFeather(state),
+            ItemKind.DragonfireWine => this.MatureDragonfireWine(state),
             ItemKind.Sulfuras => state,
             _ => this.MatureStandard(state),
         };
@@ -93,6 +94,25 @@ public class ItemMaturingPolicy : IMaturingPolicy
         if (newSellIn.IsExpired)
         {
             newQuality = newQuality.Decrease(4);
+        }
+
+        return new(newQuality, newSellIn);
+    }
+
+    private ItemState MatureDragonfireWine(ItemState state)
+    {
+        var newQuality = state.SellIn switch
+        {
+            _ when state.SellIn.IsBelow(6) => state.Quality.Increase(3),
+            _ when state.SellIn.IsBelow(11) => state.Quality.Increase(2),
+            _ => state.Quality.Increase(),
+        };
+
+        var newSellIn = state.SellIn.NextDay();
+
+        if (newSellIn.IsExpired)
+        {
+            newQuality = newQuality.Reset();
         }
 
         return new(newQuality, newSellIn);
