@@ -35,4 +35,41 @@ public class ItemMaturationServiceTests
         result.Quality.Should().Be(expectedQuality);
         result.SellIn.Should().Be(expectedSellIn);
     }
+
+    [Theory]
+    [InlineData(40, 12, 41, 11)]
+    [InlineData(40, 10, 42, 9)]
+    [InlineData(49, 5, 50, 4)]
+    [InlineData(40, 0, 0, -1)]
+    [InlineData(1, -1, 0, -2)]
+    public void F001_DragonEggMaturesThroughGrowthHatchingAndDecayStages(int quality, int sellIn, int expectedQuality, int expectedSellIn)
+    {
+        var result = new ItemMaturationService().Mature(new Item
+        {
+            Name = "Dragon Egg",
+            Quality = quality,
+            SellIn = sellIn,
+        });
+
+        result.Quality.Should().Be(expectedQuality);
+        result.SellIn.Should().Be(expectedSellIn);
+    }
+
+    [Theory]
+    [InlineData(48, 14, 50, 13)]
+    [InlineData(10, 13, 9, 12)]
+    [InlineData(3, 0, 1, -1)]
+    [InlineData(1, -1, 0, -2)]
+    public void F002_MoonlitElixirFollowsLunarAndSpoilageCycles(int quality, int sellIn, int expectedQuality, int expectedSellIn)
+    {
+        var result = new ItemMaturationService().Mature(new Item
+        {
+            Name = "Moonlit Elixir",
+            Quality = quality,
+            SellIn = sellIn,
+        });
+
+        result.Quality.Should().Be(expectedQuality);
+        result.SellIn.Should().Be(expectedSellIn);
+    }
 }
