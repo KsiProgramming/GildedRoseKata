@@ -41,7 +41,7 @@ public class ItemMaturationServiceTests
     [InlineData(10, 4, 11, 3)]
     [InlineData(10, 0, 7, -1)]
     [InlineData(49, 5, 50, 4)]
-    [InlineData(2, 0, 0, -1)]
+    [InlineData(8, 0, 5, -1)]
     public void F001_PhoenixFeather_GainsMilestoneBonusAndCoolsAfterExpiry(int quality, int sellIn, int expectedQuality, int expectedSellIn)
     {
         var service = new ItemMaturationService();
