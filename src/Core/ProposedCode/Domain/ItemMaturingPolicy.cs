@@ -15,6 +15,7 @@ public class ItemMaturingPolicy : IMaturingPolicy
             ItemKind.AgedBrie => this.MatureAgedBrie(state),
             ItemKind.Backstage => this.MatureBackstage(state),
             ItemKind.Conjured => this.MatureConjured(state),
+            ItemKind.MatureCheese => this.MatureMatureCheese(state),
             ItemKind.Sulfuras => state,
             _ => this.MatureStandard(state),
         };
@@ -76,5 +77,12 @@ public class ItemMaturingPolicy : IMaturingPolicy
         }
 
         return new(newQuality, newSellIn);
+    }
+
+    private ItemState MatureMatureCheese(ItemState state)
+    {
+        var increase = state.SellIn.IsBelow(1) ? 2 : 1;
+
+        return new(state.Quality.Increase(increase), state.SellIn.NextDay());
     }
 }
