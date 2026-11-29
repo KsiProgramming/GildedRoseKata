@@ -102,14 +102,20 @@ public class ItemMaturingPolicy : IMaturingPolicy
 
     private ItemState MatureDragonfireWine(ItemState state)
     {
-        var newQuality = state.SellIn switch
-        {
-            _ when state.SellIn.IsBelow(6) => state.Quality.Increase(3),
-            _ when state.SellIn.IsBelow(11) => state.Quality.Increase(2),
-            _ => state.Quality.Increase(),
-        };
-
         var newSellIn = state.SellIn.NextDay();
+
+        if (state.SellIn.IsExpired)
+        {
+            return new(state.Quality.Reset(), newSellIn);
+        }
+
+        var dailyGain = state.SellIn switch
+        {
+            _ when state.SellIn.IsBelow(6) => 3,
+            _ when state.SellIn.IsBelow(11) => 2,
+            _ => 1,
+        };
+        var newQuality = state.Quality.Increase(dailyGain);
 
         if (newSellIn.IsExpired)
         {
