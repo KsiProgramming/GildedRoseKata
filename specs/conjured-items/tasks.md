@@ -1,0 +1,4 @@
+# Tasks: Conjured items
+- [ ] T001 [P] Add classification tests for multiple `Conjured`-prefixed names and a nonmatching name in `tests/Core.Tests/ProposedCode/Domain/ItemKindTests.cs` (FR-001, FR-004, AC-001, AC-004, AC-005)
+- [ ] T002 [P] Add maturation tests for regular and expired Conjured items, nonnegative quality, and unchanged non-Conjured behavior in `tests/Core.Tests/ProposedCode/ItemMaturationServiceTests.cs` (FR-001, FR-002, FR-003, FR-004, FR-005, AC-001, AC-002, AC-003, AC-004, AC-005)
+- [ ] T003 Update name classification to recognize any `Conjured` prefix in `src/Core/ProposedCode/Domain/ItemKind.cs` after T001 (FR-001, AC-001)
