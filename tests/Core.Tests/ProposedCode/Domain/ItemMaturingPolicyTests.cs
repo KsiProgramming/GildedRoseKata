@@ -89,4 +89,97 @@ public class ItemMaturingPolicyTests
 
         result.Should().Be(state);
     }
+
+    [Theory]
+    [InlineData(10, 5, 11, 4)]
+    [InlineData(10, 1, 11, 0)]
+    [InlineData(10, 0, 12, -1)]
+    [InlineData(10, -1, 12, -2)]
+    [InlineData(49, 5, 50, 4)]
+    [InlineData(49, 0, 50, -1)]
+    [InlineData(48, 0, 50, -1)]
+    [InlineData(50, 5, 50, 4)]
+    [InlineData(50, 0, 50, -1)]
+    [InlineData(50, -3, 50, -4)]
+    public void Mature_WhenKindIsMatureCheese_FollowsExpectedRules(int quality, int sellIn, int expectedQuality, int expectedSellIn)
+    {
+        var state = new ItemState(new Quality(quality), new SellIn(sellIn));
+
+        var result = this.policy.Mature(new ItemKind.MatureCheese(), state);
+
+        result.Quality.Value.Should().Be(expectedQuality);
+        result.SellIn.Value.Should().Be(expectedSellIn);
+    }
+
+    [Theory]
+    [InlineData(0, 5, 1, 4)]
+    [InlineData(0, 0, 2, -1)]
+    [InlineData(0, -3, 2, -4)]
+    [InlineData(1, 5, 2, 4)]
+    [InlineData(1, 0, 3, -1)]
+    [InlineData(1, -3, 3, -4)]
+    [InlineData(49, 5, 50, 4)]
+    [InlineData(49, 0, 50, -1)]
+    [InlineData(49, -3, 50, -4)]
+    [InlineData(50, 5, 50, 4)]
+    [InlineData(50, 0, 50, -1)]
+    [InlineData(50, -3, 50, -4)]
+    public void Mature_WhenKindIsMatureCheese_RespectsQualityBoundaries(int quality, int sellIn, int expectedQuality, int expectedSellIn)
+    {
+        var state = new ItemState(new Quality(quality), new SellIn(sellIn));
+
+        var result = this.policy.Mature(new ItemKind.MatureCheese(), state);
+
+        result.Quality.Value.Should().Be(expectedQuality);
+        result.SellIn.Value.Should().Be(expectedSellIn);
+    }
+
+    [Theory]
+    [InlineData(5)]
+    [InlineData(0)]
+    [InlineData(-3)]
+    public void Mature_WhenKindIsMatureCheeseAndQualityIsNegative_NeverReturnsNegativeQuality(int sellIn)
+    {
+        var state = ItemState.Create(new ItemKind.MatureCheese(), -5, sellIn);
+
+        var result = this.policy.Mature(new ItemKind.MatureCheese(), state);
+
+        result.Quality.Value.Should().BeGreaterThanOrEqualTo(0);
+    }
+
+    [Theory]
+    [InlineData(5)]
+    [InlineData(0)]
+    [InlineData(-3)]
+    public void Mature_WhenKindIsMatureCheeseAndQualityIsAboveMaximum_ReturnsMaximumQuality(int sellIn)
+    {
+        var state = ItemState.Create(new ItemKind.MatureCheese(), 70, sellIn);
+
+        var result = this.policy.Mature(new ItemKind.MatureCheese(), state);
+
+        result.Quality.Value.Should().Be(50);
+    }
+
+    [Theory]
+    [InlineData(-10, 5)]
+    [InlineData(0, 3)]
+    [InlineData(10, 0)]
+    [InlineData(25, -5)]
+    [InlineData(49, 1)]
+    [InlineData(50, 0)]
+    [InlineData(70, 2)]
+    public void Mature_WhenKindIsMatureCheeseOverManyDays_KeepsQualityWithinBounds(int quality, int sellIn)
+    {
+        var kind = new ItemKind.MatureCheese();
+        var state = ItemState.Create(kind, quality, sellIn);
+
+        for (var day = 0; day < 200; day++)
+        {
+            state = this.policy.Mature(kind, state);
+
+            state.Quality.Value.Should().BeInRange(0, 50);
+        }
+
+        state.SellIn.Value.Should().Be(sellIn - 200);
+    }
 }
