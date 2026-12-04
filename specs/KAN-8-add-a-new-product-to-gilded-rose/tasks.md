@@ -1,0 +1,22 @@
+# Tasks: Add Mature Cheese product (KAN-8)
+
+- [ ] T001 Add the sealed record `MatureCheese : ItemKind` and the case `"Mature Cheese" => new MatureCheese()` in `src/Core/ProposedCode/Domain/ItemKind.cs`. The match is exact and case-sensitive, with no alias. Keep the `_ => new Standard()` arm last, and keep the copyright header and the file-scoped namespace. (FR-001, FR-012, AC-001, AC-011)
+- [ ] T002 [P] after T001: Add tests in `tests/Core.Tests/ProposedCode/Domain/ItemKindTests.cs`. They are a `Mature Cheese` → `MatureCheese` case and a theory that maps `mature cheese`, `MATURE CHEESE`, `Mature Cheese Wheel`, ` Mature Cheese` and `MatureCheese` to `Standard`. Follow the existing naming style. (FR-001, AC-001)
+- [ ] T003 after T001: Add the switch arm `ItemKind.MatureCheese => this.MatureMatureCheese(state)` before the `_` default arm in `src/Core/ProposedCode/Domain/ItemMaturingPolicy.cs`. Add the private method `MatureMatureCheese`, modelled on `MatureAgedBrie`. It computes `newSellIn = state.SellIn.NextDay()` and `newQuality = state.Quality.Increase()`. If `newSellIn.IsExpired` it increases again. It returns `new(newQuality, newSellIn)`. If an analyzer flags the name, rename it to follow the `Mature<Kind>` pattern. Leave the other kinds' methods unchanged. (FR-002, FR-003, FR-004, FR-005, FR-006, FR-007, FR-008, FR-009, FR-013, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008)
+- [ ] T004 [P] after T001: Add tests in `tests/Core.Tests/ProposedCode/Domain/ItemMaturingPolicyTests.cs`. Write them before or together with T003.
+  - Add the theory `Mature_WhenKindIsMatureCheese_FollowsExpectedRules` with rows for quality/sellIn → quality/sellIn: 10/5→11/4, 10/1→11/0, 10/0→12/-1, 10/-1→12/-2, 49/5→50/4, 49/0→50/-1, 48/0→50/-1, 50/5→50/4, 50/0→50/-1 and 50/-3→50/-4.
+  - Add boundary qualities 0, 1, 49 and 50, each at sellIn above, equal to and below 0.
+  - Add out-of-range state tests: negative quality gives a result of at least 0, and quality 70 gives 50.
+  - Add a multi-day loop of about 200 updates from several start values, including invalid ones. It asserts quality stays within 0–50 every day.
+  - (FR-002 to FR-008, FR-011, SC-001, SC-002, SC-006, AC-002 to AC-007, AC-010)
+- [ ] T005 [P] after T001: Add tests in `tests/Core.Tests/ProposedCode/ItemMaturationServiceTests.cs`. Existing expectations stay as they are.
+  - Add Mature Cheese rows to the existing theory.
+  - Add similar-name rows for `mature cheese` and `Mature Cheese Wheel`, which follow the standard rules (e.g. 10/5 → 9/4).
+  - Add a mixed-inventory regression test with Mature Cheese, Aged Brie, Backstage passes, Sulfuras, Conjured and standard items. It asserts the non-cheese items equal their known pre-change values and that the Mature Cheese item changed.
+  - Add a non-mutation test: the input `Item` keeps its `SellIn` and `Quality` after `Mature`.
+  - Add a determinism test: identical inputs updated twice give identical results.
+  - Add a multi-item, multi-day test: each item evolves independently and matches a single-item run.
+  - Add out-of-range input tests: quality -5 and quality 70.
+  - (FR-001, FR-008, FR-009, FR-010, FR-011, FR-013, SC-003, SC-004, AC-001, AC-007, AC-008, AC-009, AC-010, AC-012)
+- [ ] T006 after T003, T002, T004 and T005: Run `dotnet test` from the repo root. Fix any failures or analyzer warnings only in the files named above. (FR-013, AC-012)
+- [ ] T007 after T006: Check that `git diff --stat -- src/Core/OriginalCode` is empty and that only the five files above changed. Make no file edits. (FR-012, SC-005, AC-011)
