@@ -1,0 +1,97 @@
+{
+  "breakers_tripped": 0,
+  "gates": [
+    {
+      "actor": "workspace",
+      "decided_at": "2026-12-20T20:53:19Z",
+      "decision": "approved",
+      "edit_counts": null,
+      "edited_files": [],
+      "evidence": null,
+      "node_id": "run_record.gate",
+      "review": null,
+      "selection_count": null,
+      "waiting_ms": 165637
+    }
+  ],
+  "prompts": null,
+  "protected_path_attempts": 0,
+  "run": {
+    "base": null,
+    "base_sha": "e49bc49030367d41e496f2101ab4de1920622fb9",
+    "id": "dd671c98-5c22-4b5c-8e4f-293873e6c7f1",
+    "models": [
+      "gpt-6-luna",
+      "mai-code-2-flash"
+    ],
+    "provider": "copilot",
+    "recorded_at": "2026-12-20T20:53:21Z",
+    "repo": "KsiProgramming/GildedRoseKata",
+    "rerun_from_step": null,
+    "rerun_of": null,
+    "status": "completed",
+    "template": "audit-codebase",
+    "trigger": "api",
+    "workflow_name": "Audit codebase",
+    "workflow_ref": "audit-codebase@template",
+    "workflow_version": null
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "active_ms": 37026,
+      "name": null,
+      "node_id": "checks",
+      "status": "completed",
+      "type": "parallel",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": "0.00486301",
+        "input_tokens": 95620,
+        "output_tokens": 6125
+      }
+    },
+    {
+      "active_ms": 40,
+      "name": null,
+      "node_id": "merge",
+      "status": "completed",
+      "type": "reduce",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": null,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "active_ms": 7952,
+      "name": null,
+      "node_id": "report_path",
+      "status": "completed",
+      "type": "router",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": "0.00076251",
+        "input_tokens": 3,
+        "output_tokens": 747
+      }
+    }
+  ],
+  "totals": {
+    "active_ms": 46433,
+    "usage": {
+      "cost_complete": true,
+      "estimated_usd": "0.00562552",
+      "input_tokens": 95623,
+      "output_tokens": 6872
+    },
+    "waiting_ms": 166335
+  },
+  "truncated": false,
+  "writes": {
+    "branches": [],
+    "checks": [],
+    "pull_request": null
+  }
+}
