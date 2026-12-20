@@ -1,0 +1,205 @@
+{
+  "breakers_tripped": 0,
+  "gates": [
+    {
+      "actor": "workspace",
+      "decided_at": "2026-12-20T20:46:08Z",
+      "decision": "approved",
+      "edit_counts": null,
+      "edited_files": [],
+      "evidence": null,
+      "node_id": "approve_spec",
+      "review": null,
+      "selection_count": null,
+      "waiting_ms": 5081
+    },
+    {
+      "actor": "workspace",
+      "decided_at": "2026-12-20T20:48:39Z",
+      "decision": "approved",
+      "edit_counts": {
+        "added": 0,
+        "agent": 0,
+        "diff_fallback": false,
+        "edited": 0,
+        "files": 5,
+        "files_skipped": 0,
+        "gates": 1,
+        "gates_unedited": 1,
+        "kept": 0
+      },
+      "edited_files": [],
+      "evidence": null,
+      "node_id": "approve_pr",
+      "review": null,
+      "selection_count": null,
+      "waiting_ms": 13484
+    }
+  ],
+  "prompts": null,
+  "protected_path_attempts": 0,
+  "run": {
+    "base": null,
+    "base_sha": "e49bc49030367d41e496f2101ab4de1920622fb9",
+    "id": "d0627700-682c-479a-a5c7-fdd9dab933eb",
+    "models": [
+      "gpt-6-luna",
+      "mai-code-2-flash"
+    ],
+    "provider": "copilot",
+    "recorded_at": "2026-12-20T20:48:46Z",
+    "repo": "KsiProgramming/GildedRoseKata",
+    "rerun_from_step": null,
+    "rerun_of": null,
+    "status": "completed",
+    "template": "sdd-spec-file",
+    "trigger": "api",
+    "workflow_name": "Build from a spec file",
+    "workflow_ref": "sdd-spec-file@template",
+    "workflow_version": null
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "active_ms": 41089,
+      "name": null,
+      "node_id": "spec_loop",
+      "status": "completed",
+      "type": "loop",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": "0.00192106",
+        "input_tokens": 6310,
+        "output_tokens": 2642
+      }
+    },
+    {
+      "active_ms": 10864,
+      "name": "Tech lead writing tasks",
+      "node_id": "tasker",
+      "status": "completed",
+      "type": "agent",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": "0.00063539",
+        "input_tokens": 6,
+        "output_tokens": 593
+      }
+    },
+    {
+      "active_ms": 123522,
+      "name": null,
+      "node_id": "review_loop",
+      "status": "completed",
+      "type": "loop",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": "0.00565543",
+        "input_tokens": 33814,
+        "output_tokens": 9743
+      }
+    },
+    {
+      "active_ms": 73,
+      "name": null,
+      "node_id": "commit_specs",
+      "status": "completed",
+      "type": "tool",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": null,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "active_ms": 0,
+      "name": "Open the pull request?",
+      "node_id": "approve_pr",
+      "status": "completed",
+      "type": "gate",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": null,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "active_ms": 4829,
+      "name": null,
+      "node_id": "publish",
+      "status": "completed",
+      "type": "tool",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": null,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "totals": {
+    "active_ms": 183751,
+    "usage": {
+      "cost_complete": true,
+      "estimated_usd": "0.00821188",
+      "input_tokens": 40130,
+      "output_tokens": 12978
+    },
+    "waiting_ms": 20097
+  },
+  "truncated": false,
+  "writes": {
+    "branches": [
+      {
+        "commit_log": [
+          {
+            "node_id": "implement",
+            "sha": "8117760b642528a0bfaaf75ab0b940733b7212dd",
+            "subject": "Add Spec Kit files for contributing.md"
+          },
+          {
+            "node_id": "implement",
+            "sha": "626dd41d9b1292dae7aecd151e1318734dfb80a2",
+            "subject": "Merge task 'restore-contributing-docs': Add test instructions and link them from README"
+          },
+          {
+            "node_id": "implement.restore-contributing-docs",
+            "sha": "b00968ea210215d47e427fbf5416c906acb416ee",
+            "subject": "Add contributing test instructions"
+          }
+        ],
+        "head": "8117760b642528a0bfaaf75ab0b940733b7212dd",
+        "name": "agent/d0627700-682c-479a-a5c7-fdd9dab933eb/implement",
+        "version": 2
+      },
+      {
+        "commit_log": [
+          {
+            "node_id": "implement.restore-contributing-docs",
+            "sha": "b00968ea210215d47e427fbf5416c906acb416ee",
+            "subject": "Add contributing test instructions"
+          }
+        ],
+        "head": "b00968ea210215d47e427fbf5416c906acb416ee",
+        "name": "agent/d0627700-682c-479a-a5c7-fdd9dab933eb/implement.restore-contributing-docs",
+        "version": 1
+      }
+    ],
+    "checks": [
+      {
+        "action": "open_pr",
+        "differences": 0,
+        "gate": "approve_pr",
+        "outcome": "as_planned"
+      }
+    ],
+    "pull_request": {
+      "base": "master",
+      "head": "agent/d0627700-682c-479a-a5c7-fdd9dab933eb/implement",
+      "number": 35,
+      "url": "https://github.com/KsiProgramming/GildedRoseKata/pull/35"
+    }
+  }
+}
