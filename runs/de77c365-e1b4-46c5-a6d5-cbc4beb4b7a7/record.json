@@ -1,0 +1,161 @@
+{
+  "breakers_tripped": 0,
+  "gates": [
+    {
+      "actor": "workspace",
+      "decided_at": "2026-12-20T21:01:41Z",
+      "decision": "approved",
+      "edit_counts": {
+        "added": 0,
+        "agent": 0,
+        "diff_fallback": false,
+        "edited": 0,
+        "files": 1,
+        "files_skipped": 0,
+        "gates": 1,
+        "gates_unedited": 1,
+        "kept": 0
+      },
+      "edited_files": [],
+      "evidence": null,
+      "node_id": "approve_pr",
+      "review": null,
+      "selection_count": null,
+      "waiting_ms": 250212
+    }
+  ],
+  "prompts": null,
+  "protected_path_attempts": 0,
+  "run": {
+    "base": null,
+    "base_sha": "e49bc49030367d41e496f2101ab4de1920622fb9",
+    "id": "de77c365-e1b4-46c5-a6d5-cbc4beb4b7a7",
+    "models": [
+      "mai-code-2-flash"
+    ],
+    "provider": "copilot",
+    "recorded_at": "2026-12-20T21:01:48Z",
+    "repo": "KsiProgramming/GildedRoseKata",
+    "rerun_from_step": null,
+    "rerun_of": null,
+    "status": "completed",
+    "template": "plan-build-review",
+    "trigger": "api",
+    "workflow_name": "Plan, build and review",
+    "workflow_ref": "plan-build-review@template",
+    "workflow_version": null
+  },
+  "schema_version": 1,
+  "steps": [
+    {
+      "active_ms": 9348,
+      "name": null,
+      "node_id": "explore",
+      "status": "completed",
+      "type": "parallel",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": "0.00025677",
+        "input_tokens": 4071,
+        "output_tokens": 438
+      }
+    },
+    {
+      "active_ms": 42553,
+      "name": null,
+      "node_id": "review_loop",
+      "status": "completed",
+      "type": "loop",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": "0.00086633",
+        "input_tokens": 12779,
+        "output_tokens": 1555
+      }
+    },
+    {
+      "active_ms": 0,
+      "name": "Open the pull request?",
+      "node_id": "approve_pr",
+      "status": "completed",
+      "type": "gate",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": null,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    },
+    {
+      "active_ms": 4386,
+      "name": null,
+      "node_id": "publish",
+      "status": "completed",
+      "type": "tool",
+      "usage": {
+        "cost_complete": true,
+        "estimated_usd": null,
+        "input_tokens": 0,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "totals": {
+    "active_ms": 58879,
+    "usage": {
+      "cost_complete": true,
+      "estimated_usd": "0.0011231",
+      "input_tokens": 16850,
+      "output_tokens": 1993
+    },
+    "waiting_ms": 251323
+  },
+  "truncated": false,
+  "writes": {
+    "branches": [
+      {
+        "commit_log": [
+          {
+            "node_id": "implement",
+            "sha": "1f6bfe0e9718db61eb5e91c3be7f91e948bc1762",
+            "subject": "Merge task 'add-kata-notes': Add concise Gilded Rose notes"
+          },
+          {
+            "node_id": "implement.add-kata-notes",
+            "sha": "26f9885d8142546f89c3f70ef1f8e6975fb9bd51",
+            "subject": "Add concise Gilded Rose notes"
+          }
+        ],
+        "head": "1f6bfe0e9718db61eb5e91c3be7f91e948bc1762",
+        "name": "agent/de77c365-e1b4-46c5-a6d5-cbc4beb4b7a7/implement",
+        "version": 1
+      },
+      {
+        "commit_log": [
+          {
+            "node_id": "implement.add-kata-notes",
+            "sha": "26f9885d8142546f89c3f70ef1f8e6975fb9bd51",
+            "subject": "Add concise Gilded Rose notes"
+          }
+        ],
+        "head": "26f9885d8142546f89c3f70ef1f8e6975fb9bd51",
+        "name": "agent/de77c365-e1b4-46c5-a6d5-cbc4beb4b7a7/implement.add-kata-notes",
+        "version": 1
+      }
+    ],
+    "checks": [
+      {
+        "action": "open_pr",
+        "differences": 0,
+        "gate": "approve_pr",
+        "outcome": "as_planned"
+      }
+    ],
+    "pull_request": {
+      "base": "master",
+      "head": "agent/de77c365-e1b4-46c5-a6d5-cbc4beb4b7a7/implement",
+      "number": 37,
+      "url": "https://github.com/KsiProgramming/GildedRoseKata/pull/37"
+    }
+  }
+}
