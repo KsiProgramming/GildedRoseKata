@@ -2,6 +2,8 @@
 
 [![Build](https://github.com/KsiProgramming/GildedRoseKata/actions/workflows/dotnet.yml/badge.svg)](https://github.com/KsiProgramming/GildedRoseKata/actions/workflows/dotnet.yml)
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for test-running instructions.
+
 ## Table of Contents
 - [History](#history)
 - [Kata Description](#kata-description)
@@ -9,7 +11,7 @@
 
 ## History
 
-This Kata was originally created by Terry Hughes (http://twitter.com/TerryHughes). It is already on GitHub [here](https://github.com/NotMyself/GildedRose). See also [Bobby Johnson's description of the kata](https://iamnotmyself.com/refactor-this-the-gilded-rose-kata/).
+This Kata was originally created by Terry Hughes (http://twitter.com/TerryHughes). It is already on GitHub [here](https://github.com/NotMyself/GildedRose). See also [Bobby Johnson's description of the kata](https://iamnotmyself.com/refactor-this/the-gilded-rose-kata/).
 
 
 See Bobby Johnson article ["Why Most Solutions to Gilded Rose Miss The Bigger Picture"](https://iamnotmyself.com/why-most-solutions-to-gilded-rose-miss-the-bigger-picture/).
@@ -59,4 +61,3 @@ method and Items property static if you like, we'll cover for you).
 Just for clarification, an item can never have its Quality increase 
 above 50, however "Sulfuras" is a legendary item and as such its 
 Quality is 80 and it never alters.
-
