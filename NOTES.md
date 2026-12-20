@@ -1,0 +1,1 @@
+The Gilded Rose kata tracks inventory quality, degrading normal items as they approach their sell-by date and giving special items their own behavior. The refactoring task is to improve the update logic and add support for conjured items.
