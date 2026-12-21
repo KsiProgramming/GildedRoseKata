@@ -15,7 +15,7 @@ public class UpdateQualityService(IList<Item> items)
         {
             if (items[i].Name == "Fresh Flowers")
             {
-                var qualityLoss = items[i].SellIn < 0 ? 4 : 2;
+                var qualityLoss = items[i].SellIn <= 0 ? 4 : 2;
                 items[i].Quality = Math.Clamp(items[i].Quality - qualityLoss, 0, 50);
                 items[i].SellIn--;
                 continue;

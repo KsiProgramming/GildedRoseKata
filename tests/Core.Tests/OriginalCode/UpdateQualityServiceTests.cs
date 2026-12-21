@@ -35,4 +35,21 @@ public class UpdateQualityServiceTests
         item.Quality.Should().Be(expectedQuality);
         item.SellIn.Should().Be(expectedSellIn);
     }
+
+    [Fact]
+    public void UpdateQuality_WhenFreshFlowersSellInIsZero_AppliesExpiredQualityLossAndDecrementsSellIn()
+    {
+        var item = new Item
+        {
+            Name = "Fresh Flowers",
+            Quality = 10,
+            SellIn = 0,
+        };
+        var service = new UpdateQualityService(new List<Item> { item });
+
+        service.UpdateQuality();
+
+        item.Quality.Should().Be(6);
+        item.SellIn.Should().Be(-1);
+    }
 }
