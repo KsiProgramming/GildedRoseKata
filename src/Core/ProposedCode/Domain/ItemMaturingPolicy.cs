@@ -15,6 +15,7 @@ public class ItemMaturingPolicy : IMaturingPolicy
             ItemKind.AgedBrie => this.MatureAgedBrie(state),
             ItemKind.Backstage => this.MatureBackstage(state),
             ItemKind.Conjured => this.MatureConjured(state),
+            ItemKind.FreshFlowers => this.MatureFreshFlowers(state),
             ItemKind.Sulfuras => state,
             _ => this.MatureStandard(state),
         };
@@ -66,6 +67,19 @@ public class ItemMaturingPolicy : IMaturingPolicy
     }
 
     private ItemState MatureConjured(ItemState state)
+    {
+        var newQuality = state.Quality.Decrease(2);
+        var newSellIn = state.SellIn.NextDay();
+
+        if (newSellIn.IsExpired)
+        {
+            newQuality = newQuality.Decrease(2);
+        }
+
+        return new(newQuality, newSellIn);
+    }
+
+    private ItemState MatureFreshFlowers(ItemState state)
     {
         var newQuality = state.Quality.Decrease(2);
         var newSellIn = state.SellIn.NextDay();
