@@ -19,6 +19,10 @@ public class ItemMaturationServiceTests
     [InlineData("Backstage", 20, 5, 23, 4)]
     [InlineData("Conjured Mana Cake", 10, 5, 8, 4)]
     [InlineData("Conjured", 10, 0, 6, -1)]
+    [InlineData("Fresh Flowers", 10, 1, 8, 0)]
+    [InlineData("Fresh Flowers", 10, 0, 6, -1)]
+    [InlineData("Fresh Flowers", 1, 1, 0, 0)]
+    [InlineData("Fresh Flowers", 1, 0, 0, -1)]
     [InlineData("Sulfuras, Hand of Ragnaros", 80, 0, 80, 0)]
     public void Mature_UsesExpectedRulesForResolvedItemKinds(string name, int quality, int sellIn, int expectedQuality, int expectedSellIn)
     {
