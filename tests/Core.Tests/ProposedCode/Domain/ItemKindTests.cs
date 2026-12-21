@@ -18,6 +18,8 @@ public class ItemKindTests
     [InlineData("Conjured Mana Cake", typeof(ItemKind.Conjured))]
     [InlineData("Conjured", typeof(ItemKind.Conjured))]
     [InlineData("Sulfuras, Hand of Ragnaros", typeof(ItemKind.Sulfuras))]
+    [InlineData("Fresh Flowers", typeof(ItemKind.FreshFlowers))]
+    [InlineData("FreshFlowers", typeof(ItemKind.Standard))]
     [InlineData("Elixir of the Mongoose", typeof(ItemKind.Standard))]
     public void FromName_MapsNamesToExpectedKinds(string itemName, Type expectedType)
     {

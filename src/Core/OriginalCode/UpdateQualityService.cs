@@ -13,6 +13,14 @@ public class UpdateQualityService(IList<Item> items)
     {
         for (var i = 0; i < items.Count; i++)
         {
+            if (items[i].Name == "Fresh Flowers")
+            {
+                var qualityLoss = items[i].SellIn <= 0 ? 4 : 2;
+                items[i].Quality = Math.Clamp(items[i].Quality - qualityLoss, 0, 50);
+                items[i].SellIn--;
+                continue;
+            }
+
             if (items[i].Name != "Aged Brie" && items[i].Name != "Backstage passes to a TAFKAL80ETC concert")
             {
                 if (items[i].Quality > 0)
